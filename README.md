@@ -14,16 +14,15 @@ COCO dataset is used. Dataset splitting scripts are located in the `scripts/` di
 
 ### 2.1 Annotation
 
-Annotation files are available on Hugging Face: [Link to be added] (to be supplemented)
+Annotation files are available on Hugging Face: [Link](https://huggingface.co/datasets/Pillow-1/ckd_resource/tree/master/annotation)
 
 ## 3. Checkpoints
 
-Pre-trained teacher weights are provided in the `checkpoints/` directory:
+Checkpoints are available on Hugging Face: [Link](https://huggingface.co/datasets/Pillow-1/ckd_resource/tree/master/checkpoints)
 
 - `checkpoints/0_69/checkpoint.pth` - Teacher weights for classes 0-69 (for 70+10 incremental setting)
 - `checkpoints/0_39/checkpoint.pth` - Teacher weights for classes 0-39 (for 40+40, 40+10_4, 40+20_2 incremental settings)
 
-Checkpoints are also available on Hugging Face: [Link to be added] (to be supplemented)
 
 ## 4. Training
 
