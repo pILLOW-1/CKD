@@ -1,0 +1,1 @@
+[{"id": 0, "image": "000000522418.jpg", "image_h": 480, "image_w": 640, "conversations": [{"from": "human", "value": "<image>\nMention the objects and their locations using the format [x1, y1, x2, y2]."}]}]

@@ -1,0 +1,42 @@
+train_metainfo={
+  "classes": [
+    "Baton",
+    "Pliers",
+    "Hammer",
+    "Powerbank",
+    "Scissors",
+    "Wrench"
+  ],
+  "palette": [
+    [
+      220,
+      20,
+      60
+    ],
+    [
+      119,
+      11,
+      32
+    ],
+    [
+      0,
+      0,
+      142
+    ],
+    [
+      0,
+      0,
+      230
+    ],
+    [
+      106,
+      0,
+      228
+    ],
+    [
+      0,
+      60,
+      100
+    ]
+  ]
+}

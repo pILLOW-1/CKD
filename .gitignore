@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pth
+*.pt
+checkpoints/
+work_dirs/
+*.egg-info/
+.mim/
+
+dist/
+build/
+*.so
+.DS_Store

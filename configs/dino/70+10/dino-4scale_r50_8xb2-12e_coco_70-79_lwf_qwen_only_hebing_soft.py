@@ -1,0 +1,70 @@
+_base_ = '../dino-4scale_r50_8xb2-12e_coco.py'
+load_from='work_dirs/dino-4scale_r50_8xb2-12e_coco_0-69/epoch_12.pth'
+from configs.dino.metainfo.train_70_79_qwen_iou_test_only_hebing_metainfo import train_metainfo
+
+model = dict(
+    bbox_head=dict(
+        type='CONDINOHead',
+        mode='last, hebing, lwf, soft, clip, cosine',
+        num_classes=80,
+    )
+)
+data_root = '/home/ct/data/sjl/datasets/coco/'
+
+train_dataloader = dict(
+    batch_size=2,
+    num_workers=4,
+    dataset=dict(
+        data_root=data_root,
+        metainfo=train_metainfo,
+        ann_file='my_annotations_new/70+10/instances_train2017_70-79_qwen_iou_test_only_hebing.json',
+        data_prefix=dict(img=data_root + 'images/train2017/'),
+        test_mode=False,
+))
+
+val_dataloader = dict(
+    batch_size=1,
+    num_workers=2,
+    dataset=dict(
+        data_root=data_root,
+        ann_file='my_annotations/instances_val2017.json',
+        data_prefix=dict(img=data_root + 'images/val2017/'),
+        test_mode=True,
+)) 
+
+
+val_evaluator = dict(
+    type='CocoMetric',
+    ann_file=data_root + 'my_annotations/instances_val2017.json',
+    metric='bbox',
+    format_only=False)
+
+test_dataloader = val_dataloader
+test_evaluator = val_evaluator
+
+custom_imports = dict(
+    imports=['custom_hooks.PartialClsHeadHook', 'custom_hooks.lwf_hook', 'custom_hooks.dmd_hook'],
+    allow_failed_imports=False
+)
+
+custom_hooks = [
+    dict(
+        type='LoadPartialClsHeadHook',
+        num_old_classes=70,  
+        det_classes=80,
+        head_name='bbox_head.cls_branches'  # 默认分类头
+    ),
+    dict(
+        type='LwFHook',
+        ckpt_path='work_dirs/dino-4scale_r50_8xb2-12e_coco_0-69/epoch_12.pth',  # 旧任务模型路径
+        num_old_classes=70,        # 前 N 个类属于旧任务
+        det_classes=80
+    ),
+    dict(
+        type='DMDHook',
+        ckpt_path='work_dirs/dino-4scale_r50_8xb2-12e_coco_0-69/epoch_12.pth',  # 旧任务模型路径
+        num_old_classes=70,        # 前 N 个类属于旧任务
+        det_classes=80,
+        prev_num_classes=70
+    )
+]
